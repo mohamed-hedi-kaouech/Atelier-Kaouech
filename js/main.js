@@ -107,30 +107,13 @@ function handleContact(e) {
   btn.textContent = 'Envoi en cours…';
   btn.disabled = true;
 
-  const firstName = document.getElementById('fname').value;
-  const lastName = document.getElementById('lname').value;
-  const email = document.getElementById('email').value;
-  const phone = document.getElementById('phone').value || 'Non renseigné';
-  const service = document.getElementById('service').value || 'Non sélectionné';
-  const userMessage = document.getElementById('message').value;
-
   const templateParams = {
-    from_name: `${firstName} ${lastName}`,
-    from_email: email,
-    phone: phone,
-    service: service,
-    message: `
-  📩 Nouvelle demande de contact
-
-  👤 Nom : ${firstName} ${lastName}
-  📧 Email : ${email}
-  📞 Téléphone : ${phone}
-  🛠️ Service : ${service}
-
-  💬 Message :
-  ${userMessage}
-    `,
-    to_email: 'kaouechmohamedhedi29@gmail.com',
+    from_name:  `${document.getElementById('fname').value} ${document.getElementById('lname').value}`,
+    from_email: document.getElementById('email').value,
+    phone:      document.getElementById('phone').value || 'Non renseigné',
+    service:    document.getElementById('service').value || 'Non sélectionné',
+    message:    document.getElementById('message').value,
+    to_email:   'kaouechmohamedhedi29@gmail.com',
   };
 
   emailjs.send('service_kaoeuch', 'template_hp2rwt9', templateParams)
