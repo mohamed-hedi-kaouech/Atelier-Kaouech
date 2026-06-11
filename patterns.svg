@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+  <!-- Reusable wood grain patterns -->
+  <defs>
+
+    <pattern id="wg-walnut" x="0" y="0" width="80" height="300" patternUnits="userSpaceOnUse">
+      <path d="M10 0 Q15 80 8 150 Q12 230 10 300" stroke="rgba(90,55,20,0.6)" stroke-width="1.5" fill="none"/>
+      <path d="M25 0 Q20 100 28 200 Q22 260 25 300" stroke="rgba(70,40,15,0.5)" stroke-width="1" fill="none"/>
+      <path d="M45 0 Q52 70 44 140 Q50 210 45 300" stroke="rgba(100,65,25,0.4)" stroke-width="2" fill="none"/>
+      <path d="M65 0 Q60 90 68 180 Q63 250 65 300" stroke="rgba(80,50,18,0.5)" stroke-width="1" fill="none"/>
+    </pattern>
+
+    <pattern id="wg-light" x="0" y="0" width="30" height="300" patternUnits="userSpaceOnUse">
+      <path d="M5 0 Q8 60 4 120 Q7 180 5 300" stroke="rgba(90,55,20,0.5)" stroke-width="1" fill="none"/>
+      <path d="M18 0 Q22 80 17 160 Q20 200 18 300" stroke="rgba(70,45,15,0.4)" stroke-width="1.5" fill="none"/>
+    </pattern>
+
+    <pattern id="wg-dark" x="0" y="0" width="28" height="300" patternUnits="userSpaceOnUse">
+      <path d="M7 0 Q10 70 6 140 Q9 190 7 300" stroke="rgba(85,52,19,0.45)" stroke-width="1.2" fill="none"/>
+      <path d="M20 0 Q17 85 21 165 Q18 208 20 300" stroke="rgba(68,42,15,0.4)" stroke-width="1" fill="none"/>
+    </pattern>
+
+    <pattern id="ceiling-tile" x="0" y="0" width="75" height="75" patternUnits="userSpaceOnUse">
+      <rect width="75" height="75" fill="rgba(65,45,21,0.5)" stroke="rgba(201,169,110,0.2)" stroke-width="0.5"/>
+      <line x1="0" y1="37.5" x2="75" y2="37.5" stroke="rgba(201,169,110,0.15)" stroke-width="0.5"/>
+      <line x1="37.5" y1="0" x2="37.5" y2="75" stroke="rgba(201,169,110,0.15)" stroke-width="0.5"/>
+      <circle cx="37.5" cy="37.5" r="8" fill="none" stroke="rgba(201,169,110,0.3)" stroke-width="0.8"/>
+      <circle cx="37.5" cy="37.5" r="3" fill="rgba(201,169,110,0.25)"/>
+    </pattern>
+
+  </defs>
+</svg>
