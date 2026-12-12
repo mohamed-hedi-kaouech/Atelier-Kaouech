@@ -62,7 +62,7 @@ nav.scrolled { background: rgba(46,29,18,.96); padding-block: .6rem; box-shadow:
 }
 .hero-photo {
   position: absolute; inset: 0 0 0 42%;
-  background: url(../media/web/door7.jpg) center 55% / cover;
+  background: url(../media/thumbs/hero.webp) center 55% / cover;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
   mask-image: linear-gradient(to right, transparent, #000 45%);
 }
@@ -102,9 +102,10 @@ nav.scrolled { background: rgba(46,29,18,.96); padding-block: .6rem; box-shadow:
 /* ─── BANNER ─── */
 .banner {
   color: #fff; padding: 6rem max(1.5rem, calc((100% - 1100px) / 2));
-  background: linear-gradient(to right, rgba(42,22,11,.97) 30%, rgba(59,33,19,.75) 60%, rgba(59,33,19,.25)),
-              url(../media/web/door6.jpg) center / cover;
+  background: linear-gradient(to right, rgba(42,22,11,.97) 30%, rgba(59,33,19,.75) 60%, rgba(59,33,19,.25));
+  background-size: cover; background-position: center;
 }
+.banner.in-view { background-image: linear-gradient(to right, rgba(42,22,11,.97) 30%, rgba(59,33,19,.75) 60%, rgba(59,33,19,.25)), url(../media/thumbs/banner.webp); }
 .banner-content { max-width: 32rem; }
 .banner h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.25; }
 .banner p { margin: 1.2rem 0 1.8rem; font-weight: 300; }
@@ -237,7 +238,8 @@ footer {
 
 /* ─── ARABIC ─── */
 [dir="rtl"] .hero-photo { inset: 0 42% 0 0; -webkit-mask-image: linear-gradient(to left, transparent, #000 45%); mask-image: linear-gradient(to left, transparent, #000 45%); }
-[dir="rtl"] .banner { background-image: linear-gradient(to left, rgba(42,22,11,.97) 30%, rgba(59,33,19,.75) 60%, rgba(59,33,19,.25)), url(../media/web/door6.jpg); }
+[dir="rtl"] .banner { background-image: linear-gradient(to left, rgba(42,22,11,.97) 30%, rgba(59,33,19,.75) 60%, rgba(59,33,19,.25)); }
+[dir="rtl"] .banner.in-view { background-image: linear-gradient(to left, rgba(42,22,11,.97) 30%, rgba(59,33,19,.75) 60%, rgba(59,33,19,.25)), url(../media/thumbs/banner.webp); }
 [dir="rtl"] .logo-sub, [dir="rtl"] .info li span { letter-spacing: 0; }
 
 /* ─── RESPONSIVE ─── */

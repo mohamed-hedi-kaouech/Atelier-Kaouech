@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preload" as="image" href="media/thumbs/hero.webp" type="image/webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -83,7 +83,7 @@
   <div class="cards">
 
     <article class="card">
-      <img src="media/web/kitchen1.jpg" alt="Cuisine sur mesure" loading="lazy">
+      <img src="media/thumbs/kitchen1.webp" alt="Cuisine sur mesure" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 data-ar="مطابخ حسب الطلب">Cuisines sur mesure</h3>
         <p data-ar="تصميم وصنع مطابخ بكل الأنماط: كلاسيكية وعصرية وريفية.">Conception et fabrication de cuisines : classiques, contemporaines ou rustiques.</p>
@@ -93,7 +93,7 @@
     </article>
 
     <article class="card">
-      <img src="media/web/door5.jpg" alt="Porte en bois et verre" loading="lazy">
+      <img src="media/thumbs/door5.webp" alt="Porte en bois et verre" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 data-ar="أبواب ونوافذ">Portes &amp; Fenêtres</h3>
         <p data-ar="أبواب داخلية وخارجية منقوشة أو بلورية أو ملساء.">Portes intérieures et extérieures, sculptées, vitrées ou planes.</p>
@@ -103,7 +103,7 @@
     </article>
 
     <article class="card">
-      <img src="media/web/wardrobe1.jpg" alt="Armoire avec portes miroir" loading="lazy">
+      <img src="media/thumbs/wardrobe1.webp" alt="Armoire avec portes miroir" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 data-ar="خزائن وغرف ملابس">Armoires &amp; Dressings</h3>
         <p data-ar="خزائن مدمجة وغرف ملابس تناسب كل غرفة.">Armoires intégrées et dressings adaptés à chaque chambre.</p>
@@ -113,7 +113,7 @@
     </article>
 
     <article class="card">
-      <img class="top" src="media/web/door8.jpg" alt="Plafond à poutres en bois au-dessus d'une entrée" loading="lazy">
+      <img class="top" src="media/thumbs/door8.webp" alt="Plafond à poutres en bois au-dessus d'une entrée" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 data-ar="أسقف خشبية">Plafonds en bois</h3>
         <p data-ar="تصميم وتركيب أسقف خشبية تقليدية أو عصرية.">Conception et pose de plafonds en bois, traditionnels ou contemporains.</p>
@@ -123,7 +123,7 @@
     </article>
 
     <article class="card">
-      <img src="media/web/desk1.jpg" alt="Bureau sculpté en bois" loading="lazy">
+      <img src="media/thumbs/desk1.webp" alt="Bureau sculpté en bois" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 data-ar="أثاث تقليدي">Mobilier artisanal</h3>
         <p data-ar="طاولات وكراسي ومكتبات وقطع فريدة.">Tables, chaises, bibliothèques et pièces uniques.</p>
@@ -133,7 +133,7 @@
     </article>
 
     <article class="card">
-      <img src="media/web/other2.jpg" alt="Claustra en bois le long d'un escalier" loading="lazy">
+      <img src="media/thumbs/other2.webp" alt="Claustra en bois le long d'un escalier" loading="lazy" decoding="async">
       <div class="card-body">
         <h3 data-ar="ديكور داخلي">Aménagement intérieur</h3>
         <p data-ar="تلبيس خشبي وإطارات وفواصل وعناصر معمارية.">Lambris, encadrements, claustras et éléments architecturaux.</p>
@@ -169,26 +169,26 @@
   </div>
 
   <div class="gallery">
-    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen1.jpg" alt="Cuisine en L" loading="lazy"><figcaption><strong data-ar="مطبخ عصري">Cuisine moderne</strong><span data-ar="على شكل L">Plan en L</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door1.jpg" alt="Porte avec bande vitrée" loading="lazy"><figcaption><strong data-ar="باب ببلور">Porte avec bande vitrée</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door7.jpg" alt="Porte d'entrée double" loading="lazy"><figcaption><strong data-ar="باب مدخل مزدوج">Porte d'entrée double</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
-    <figure data-cat="wardrobe" tabindex="0"><img src="media/web/wardrobe2.jpg" alt="Dressing d'angle" loading="lazy"><figcaption><strong data-ar="غرفة ملابس ركنية">Dressing d'angle</strong><span data-ar="أدراج ورفوف">Étagères et tiroirs</span></figcaption></figure>
-    <figure data-cat="furniture" tabindex="0"><img src="media/web/librery1.jpg" alt="Bibliothèque murale" loading="lazy"><figcaption><strong data-ar="مكتبة حائطية">Bibliothèque murale</strong><span data-ar="على كامل الارتفاع">Toute hauteur</span></figcaption></figure>
-    <figure data-cat="interior" tabindex="0"><img src="media/web/other1.jpg" alt="Claustra d'escalier" loading="lazy"><figcaption><strong data-ar="فاصل خشبي للدرج">Claustra d'escalier</strong><span data-ar="ألواح عمودية">Lames verticales</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door2.jpg" alt="Porte intérieure" loading="lazy"><figcaption><strong data-ar="باب داخلي">Porte intérieure</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
-    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen7.jpg" alt="Cuisine avec table" loading="lazy"><figcaption><strong data-ar="مطبخ بلون الخشب">Cuisine finition bois</strong><span data-ar="تصميم عصري">Design contemporain</span></figcaption></figure>
-    <figure data-cat="wardrobe" tabindex="0"><img src="media/web/wardrobe1.jpg" alt="Armoire à portes miroir" loading="lazy"><figcaption><strong data-ar="خزانة بمرايا">Armoire à miroirs</strong><span data-ar="أبواب منزلقة">Portes coulissantes</span></figcaption></figure>
-    <figure data-cat="furniture" tabindex="0"><img src="media/web/desk1.jpg" alt="Bureau sculpté" loading="lazy"><figcaption><strong data-ar="مكتب منقوش">Bureau sculpté</strong><span data-ar="طراز كلاسيكي">Style classique</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door5.jpg" alt="Porte vitrée à motifs" loading="lazy"><figcaption><strong data-ar="باب ببلور مزخرف">Porte vitrée à motifs</strong><span data-ar="خشب وبلور">Bois et verre</span></figcaption></figure>
-    <figure data-cat="interior" tabindex="0"><img src="media/web/other4.jpg" alt="Encadrement en bois d'un salon" loading="lazy"><figcaption><strong data-ar="إطار خشبي للصالون">Encadrement de salon</strong><span data-ar="ديكور داخلي">Habillage bois</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door6.jpg" alt="Deux portes de hall" loading="lazy"><figcaption><strong data-ar="أبواب المدخل">Portes de hall</strong><span data-ar="خشب وبلور">Bois et verre</span></figcaption></figure>
-    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen6.jpg" alt="Cuisine blanche et brune" loading="lazy"><figcaption><strong data-ar="مطبخ لامع">Cuisine brillante</strong><span data-ar="أبيض وبني">Blanc et brun</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door8.jpg" alt="Entrée avec porte double et poutres" loading="lazy"><figcaption><strong data-ar="مدخل بعوارض خشبية">Entrée à poutres</strong><span data-ar="باب وسقف خشبي">Porte et pergola</span></figcaption></figure>
-    <figure data-cat="furniture" tabindex="0"><img src="media/web/mdf1.jpg" alt="Meuble de salle de bain" loading="lazy"><figcaption><strong data-ar="أثاث حمّام">Meuble de salle de bain</strong><span data-ar="MDF">MDF</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door3.jpg" alt="Porte à panneaux horizontaux" loading="lazy"><figcaption><strong data-ar="باب بألواح أفقية">Porte à panneaux</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
-    <figure data-cat="interior" tabindex="0"><img src="media/web/other3.jpg" alt="Hall avec claustra et banc" loading="lazy"><figcaption><strong data-ar="تهيئة المدخل">Aménagement d'entrée</strong><span data-ar="فاصل ومقعد">Claustra et banc</span></figcaption></figure>
-    <figure data-cat="door" tabindex="0"><img src="media/web/door4.jpg" alt="Porte en bois à lames" loading="lazy"><figcaption><strong data-ar="باب خارجي">Porte à lames</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
-    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen5.jpg" alt="Cuisine en cours de pose" loading="lazy"><figcaption><strong data-ar="تركيب مطبخ">Cuisine en cours de pose</strong><span data-ar="في الورشة">Chantier</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/thumbs/kitchen1.webp" data-full="media/web/kitchen1.jpg" alt="Cuisine en L" loading="lazy" decoding="async"><figcaption><strong data-ar="مطبخ عصري">Cuisine moderne</strong><span data-ar="على شكل L">Plan en L</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door1.webp" data-full="media/web/door1.jpg" alt="Porte avec bande vitrée" loading="lazy" decoding="async"><figcaption><strong data-ar="باب ببلور">Porte avec bande vitrée</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door7.webp" data-full="media/web/door7.jpg" alt="Porte d'entrée double" loading="lazy" decoding="async"><figcaption><strong data-ar="باب مدخل مزدوج">Porte d'entrée double</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="wardrobe" tabindex="0"><img src="media/thumbs/wardrobe2.webp" data-full="media/web/wardrobe2.jpg" alt="Dressing d'angle" loading="lazy" decoding="async"><figcaption><strong data-ar="غرفة ملابس ركنية">Dressing d'angle</strong><span data-ar="أدراج ورفوف">Étagères et tiroirs</span></figcaption></figure>
+    <figure data-cat="furniture" tabindex="0"><img src="media/thumbs/librery1.webp" data-full="media/web/librery1.jpg" alt="Bibliothèque murale" loading="lazy" decoding="async"><figcaption><strong data-ar="مكتبة حائطية">Bibliothèque murale</strong><span data-ar="على كامل الارتفاع">Toute hauteur</span></figcaption></figure>
+    <figure data-cat="interior" tabindex="0"><img src="media/thumbs/other1.webp" data-full="media/web/other1.jpg" alt="Claustra d'escalier" loading="lazy" decoding="async"><figcaption><strong data-ar="فاصل خشبي للدرج">Claustra d'escalier</strong><span data-ar="ألواح عمودية">Lames verticales</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door2.webp" data-full="media/web/door2.jpg" alt="Porte intérieure" loading="lazy" decoding="async"><figcaption><strong data-ar="باب داخلي">Porte intérieure</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/thumbs/kitchen7.webp" data-full="media/web/kitchen7.jpg" alt="Cuisine avec table" loading="lazy" decoding="async"><figcaption><strong data-ar="مطبخ بلون الخشب">Cuisine finition bois</strong><span data-ar="تصميم عصري">Design contemporain</span></figcaption></figure>
+    <figure data-cat="wardrobe" tabindex="0"><img src="media/thumbs/wardrobe1.webp" data-full="media/web/wardrobe1.jpg" alt="Armoire à portes miroir" loading="lazy" decoding="async"><figcaption><strong data-ar="خزانة بمرايا">Armoire à miroirs</strong><span data-ar="أبواب منزلقة">Portes coulissantes</span></figcaption></figure>
+    <figure data-cat="furniture" tabindex="0"><img src="media/thumbs/desk1.webp" data-full="media/web/desk1.jpg" alt="Bureau sculpté" loading="lazy" decoding="async"><figcaption><strong data-ar="مكتب منقوش">Bureau sculpté</strong><span data-ar="طراز كلاسيكي">Style classique</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door5.webp" data-full="media/web/door5.jpg" alt="Porte vitrée à motifs" loading="lazy" decoding="async"><figcaption><strong data-ar="باب ببلور مزخرف">Porte vitrée à motifs</strong><span data-ar="خشب وبلور">Bois et verre</span></figcaption></figure>
+    <figure data-cat="interior" tabindex="0"><img src="media/thumbs/other4.webp" data-full="media/web/other4.jpg" alt="Encadrement en bois d'un salon" loading="lazy" decoding="async"><figcaption><strong data-ar="إطار خشبي للصالون">Encadrement de salon</strong><span data-ar="ديكور داخلي">Habillage bois</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door6.webp" data-full="media/web/door6.jpg" alt="Deux portes de hall" loading="lazy" decoding="async"><figcaption><strong data-ar="أبواب المدخل">Portes de hall</strong><span data-ar="خشب وبلور">Bois et verre</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/thumbs/kitchen6.webp" data-full="media/web/kitchen6.jpg" alt="Cuisine blanche et brune" loading="lazy" decoding="async"><figcaption><strong data-ar="مطبخ لامع">Cuisine brillante</strong><span data-ar="أبيض وبني">Blanc et brun</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door8.webp" data-full="media/web/door8.jpg" alt="Entrée avec porte double et poutres" loading="lazy" decoding="async"><figcaption><strong data-ar="مدخل بعوارض خشبية">Entrée à poutres</strong><span data-ar="باب وسقف خشبي">Porte et pergola</span></figcaption></figure>
+    <figure data-cat="furniture" tabindex="0"><img src="media/thumbs/mdf1.webp" data-full="media/web/mdf1.jpg" alt="Meuble de salle de bain" loading="lazy" decoding="async"><figcaption><strong data-ar="أثاث حمّام">Meuble de salle de bain</strong><span data-ar="MDF">MDF</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door3.webp" data-full="media/web/door3.jpg" alt="Porte à panneaux horizontaux" loading="lazy" decoding="async"><figcaption><strong data-ar="باب بألواح أفقية">Porte à panneaux</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="interior" tabindex="0"><img src="media/thumbs/other3.webp" data-full="media/web/other3.jpg" alt="Hall avec claustra et banc" loading="lazy" decoding="async"><figcaption><strong data-ar="تهيئة المدخل">Aménagement d'entrée</strong><span data-ar="فاصل ومقعد">Claustra et banc</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/thumbs/door4.webp" data-full="media/web/door4.jpg" alt="Porte en bois à lames" loading="lazy" decoding="async"><figcaption><strong data-ar="باب خارجي">Porte à lames</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/thumbs/kitchen5.webp" data-full="media/web/kitchen5.jpg" alt="Cuisine en cours de pose" loading="lazy" decoding="async"><figcaption><strong data-ar="تركيب مطبخ">Cuisine en cours de pose</strong><span data-ar="في الورشة">Chantier</span></figcaption></figure>
   </div>
 </section>
 
@@ -197,7 +197,7 @@
 <section class="section section-alt" id="about">
   <div class="about">
     <div class="about-photo">
-      <img src="media/web/ali2.jpg" alt="Med. Ali Kaouech, maître menuisier" loading="lazy">
+      <img src="media/thumbs/ali2.webp" alt="Med. Ali Kaouech, maître menuisier" loading="lazy" decoding="async">
       <div class="about-chip"><strong>1995</strong><span data-ar="سنة التأسيس">Fondé en</span></div>
     </div>
     <div>
@@ -297,7 +297,6 @@
   <p id="lightbox-title"></p>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -50,8 +50,12 @@ const lightbox = document.getElementById('lightbox');
 function openLightbox(figure) {
   const img = figure.querySelector('img');
   const full = document.getElementById('lightbox-img');
+  // show the cached thumbnail at once, then swap in the full-size photo
   full.src = img.src;
   full.alt = img.alt;
+  const large = new Image();
+  large.onload = () => { if (full.src === img.src) full.src = large.src; };
+  large.src = img.dataset.full;
   document.getElementById('lightbox-title').textContent = figure.querySelector('strong').textContent;
   lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -116,22 +120,53 @@ function updateMap() {
   </div>`);
 }
 
-if (fromDisk || !window.L) {
-  showGoogleMap();
-  updateMap();
-} else {
-  // one-finger swipes scroll the page on phones instead of dragging the map
-  const map = L.map('map', { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView(POSITION, 16);
+function initMap() {
+  if (fromDisk || !window.L) {
+    showGoogleMap();
+    updateMap();
+  } else {
+    // one-finger swipes scroll the page on phones instead of dragging the map
+    const map = L.map('map', { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView(POSITION, 16);
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
-  }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+    }).addTo(map);
 
-  const icon = L.divIcon({
-    className: 'map-pin', html: '<span><b>K</b></span>',
-    iconSize: [40, 40], iconAnchor: [20, 48], popupAnchor: [0, -46]
-  });
-  marker = L.marker(POSITION, { icon, title: 'Atelier Kaouech' }).addTo(map).bindPopup('');
-  updateMap();
-  marker.openPopup();
+    const icon = L.divIcon({
+      className: 'map-pin', html: '<span><b>K</b></span>',
+      iconSize: [40, 40], iconAnchor: [20, 48], popupAnchor: [0, -46]
+    });
+    marker = L.marker(POSITION, { icon, title: 'Atelier Kaouech' }).addTo(map).bindPopup('');
+    updateMap();
+    marker.openPopup();
+  }
 }
+
+// ─── LAZY LOADING ────────────────────────────
+// run a task only once its element is about to scroll into view
+function whenNear(el, task) {
+  if (!('IntersectionObserver' in window)) return task();
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    task();
+  }, { rootMargin: '400px' });
+  observer.observe(el);
+}
+
+const banner = document.querySelector('.banner');
+whenNear(banner, () => banner.classList.add('in-view'));
+
+// Leaflet is only downloaded when the visitor gets close to the map
+whenNear(document.getElementById('map'), () => {
+  if (fromDisk) return initMap();
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  const script = document.createElement('script');
+  script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  script.onerror = initMap; // falls back to the Google embed
+  css.onload = css.onerror = () => document.head.append(script);
+  script.onload = initMap;
+  document.head.append(css);
+});
