@@ -2,150 +2,136 @@
    ATELIER KAOUECH — main.js
    ═══════════════════════════════════════════════ */
 
-// ─── LEAFLET MAP ─────────────────────────────
-function initMap() {
-  const map = L.map('map', { zoomControl: true, scrollWheelZoom: false })
-    .setView([37.212439031717786, 10.119029847821702], 15);
+const WHATSAPP = '21620516736';
+const isArabic = () => document.documentElement.lang === 'ar';
+const waUrl = text => `https://wa.me/${WHATSAPP}` + (text ? `?text=${encodeURIComponent(text)}` : '');
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CartoDB',
-    subdomains: 'abcd', maxZoom: 19
-  }).addTo(map);
-
-  const customIcon = L.divIcon({
-    html: `<div style="
-      width:42px;height:42px;
-      background:linear-gradient(135deg,#C9A96E,#A07840);
-      border-radius:50% 50% 50% 0;
-      transform:rotate(-45deg);
-      border:3px solid #E1DCC9;
-      box-shadow:0 4px 15px rgba(0,0,0,0.6);
-      display:flex;align-items:center;justify-content:center;
-    "><span style="transform:rotate(45deg);color:#1F150C;font-weight:900;font-size:13px;font-family:'Playfair Display',serif;">K</span></div>`,
-    iconSize: [42, 42], iconAnchor: [21, 42], popupAnchor: [0, -48],
-    className: ''
-  });
-
-  L.marker([37.212439031717786, 10.119029847821702], { icon: customIcon })
-    .addTo(map)
-    .bindPopup(`
-      <div style="font-family:'Inter',sans-serif;padding:10px;min-width:170px">
-        <strong style="color:#412D15;font-size:1rem;font-family:'Playfair Display',serif">Atelier Kaouech</strong><br>
-        <span style="color:#888;font-size:0.8rem">Menuiserie Artisanale</span><br>
-        <hr style="border-color:#E1DCC9;margin:7px 0">
-        <span style="font-size:0.82rem;color:#555">Tunis, Tunisie</span>
-      </div>
-    `)
-    .openPopup();
-}
-
-// ─── GALLERY FILTER ───────────────────────────
-function filterGallery(cat, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.gallery-item').forEach(item => {
-    const match = cat === 'all' || item.dataset.cat === cat;
-    item.classList.toggle('hidden', !match);
+// ─── WHATSAPP LINKS (pre-filled message) ─────
+function updateWhatsAppLinks() {
+  document.querySelectorAll('a.wa-link').forEach(a => {
+    a.href = waUrl(isArabic() ? a.dataset.msgAr : a.dataset.msg);
   });
 }
+
+// ─── LANGUAGE FR / AR ────────────────────────
+function setLanguage(lang) {
+  const root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;
+    el.innerHTML = lang === 'ar' ? el.dataset.ar : el.dataset.fr;
+  });
+  document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'Français' : 'عربي';
+  updateWhatsAppLinks();
+  updateMap();
+}
+document.getElementById('lang-toggle').addEventListener('click', () => setLanguage(isArabic() ? 'fr' : 'ar'));
+updateWhatsAppLinks();
+
+// ─── NAV BACKGROUND ON SCROLL ────────────────
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ─── GALLERY FILTER ──────────────────────────
+document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b === btn));
+  const cat = btn.dataset.filter;
+  document.querySelectorAll('.gallery figure').forEach(item => {
+    item.hidden = cat !== 'all' && item.dataset.cat !== cat;
+  });
+}));
 
 // ─── LIGHTBOX ────────────────────────────────
-function openLightbox(title, sub, imgSrc) {
-  document.getElementById('lightbox-title').textContent = title;
-  document.getElementById('lightbox-sub').textContent   = sub;
+const lightbox = document.getElementById('lightbox');
 
-  document.getElementById('lightbox-img').innerHTML = imgSrc
-    ? `<img src="${imgSrc}" alt="${title}" style="width:100%;max-height:70vh;object-fit:contain;">`
-    : `<svg>…fallback placeholder…</svg>`;  // keep your current SVG as fallback
-
-  document.getElementById('lightbox').classList.add('open');
+function openLightbox(figure) {
+  const img = figure.querySelector('img');
+  const full = document.getElementById('lightbox-img');
+  full.src = img.src;
+  full.alt = img.alt;
+  document.getElementById('lightbox-title').textContent = figure.querySelector('strong').textContent;
+  lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
-
-function closeLightbox(e) {
-  const lb = document.getElementById('lightbox');
-  if (e.target === lb) {
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-  }
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
 }
 
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
+document.querySelectorAll('.gallery figure').forEach(figure => {
+  figure.addEventListener('click', () => openLightbox(figure));
+  figure.addEventListener('keydown', e => { if (e.key === 'Enter') openLightbox(figure); });
+});
+lightbox.addEventListener('click', e => { if (e.target.tagName !== 'IMG') closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ─── CONTACT FORM → WHATSAPP ─────────────────
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  const ar = isArabic();
+  const name = form.elements.name.value.trim();
+  const select = form.elements.service;
+  const service = select.selectedIndex > 0 ? select.options[select.selectedIndex].textContent : '';
+  const message = form.elements.message.value.trim();
+
+  const lines = [
+    ar ? `السلام عليكم، أنا ${name}.` : `Bonjour, je suis ${name}.`,
+    service && (ar ? `المشروع: ${service}` : `Projet : ${service}`),
+    message
+  ].filter(Boolean);
+
+  const url = waUrl(lines.join('\n'));
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null;
+  else window.location.href = url; // popup blocked
 });
 
-// ─── SCROLL REVEAL ───────────────────────────
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
+// ─── LEAFLET MAP ─────────────────────────────
+const POSITION = [37.212439031717786, 10.119029847821702];
+let marker;
+
+// OpenStreetMap refuses tiles (403) to pages opened straight from disk, since they
+// send no Referer. In that case a Google Maps embed is shown instead.
+const fromDisk = location.protocol === 'file:';
+
+function showGoogleMap() {
+  const frame = document.createElement('iframe');
+  frame.title = 'Atelier Kaouech — Ras Jebel';
+  document.getElementById('map').replaceChildren(frame);
+}
+
+function updateMap() {
+  const frame = document.querySelector('#map iframe');
+  if (frame) frame.src = `https://maps.google.com/maps?q=${POSITION}&z=16&hl=${isArabic() ? 'ar' : 'fr'}&output=embed`;
+  if (!marker) return;
+  const ar = isArabic();
+  marker.setPopupContent(`<div dir="${ar ? 'rtl' : 'ltr'}">
+    <strong>${ar ? 'ورشة الكواش' : 'Atelier Kaouech'}</strong>
+    ${ar ? 'رأس الجبل، بنزرت' : 'Ras Jebel, Bizerte'}<br>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=${POSITION}" target="_blank" rel="noopener">${ar ? 'الاتجاهات' : 'Itinéraire'}</a>
+  </div>`);
+}
+
+if (fromDisk || !window.L) {
+  showGoogleMap();
+  updateMap();
+} else {
+  // one-finger swipes scroll the page on phones instead of dragging the map
+  const map = L.map('map', { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView(POSITION, 16);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19
+  }).addTo(map);
+
+  const icon = L.divIcon({
+    className: 'map-pin', html: '<span><b>K</b></span>',
+    iconSize: [40, 40], iconAnchor: [20, 48], popupAnchor: [0, -46]
   });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// ─── CONTACT FORM ────────────────────────────
-function handleContact(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  btn.textContent = 'Envoi en cours…';
-  btn.disabled = true;
-
-  // Simulate send (replace with real fetch/API later)
-  setTimeout(() => {
-    btn.textContent = 'Envoyer le message';
-    btn.disabled = false;
-    e.target.reset();
-    showToast('Message envoyé — nous vous répondrons sous 24h.');
-  }, 1400);
+  marker = L.marker(POSITION, { icon, title: 'Atelier Kaouech' }).addTo(map).bindPopup('');
+  updateMap();
+  marker.openPopup();
 }
-function handleContact(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submit-btn');
-  btn.textContent = 'Envoi en cours…';
-  btn.disabled = true;
-
-  const templateParams = {
-    from_name:  `${document.getElementById('fname').value} ${document.getElementById('lname').value}`,
-    from_email: document.getElementById('email').value,
-    phone:      document.getElementById('phone').value || 'Non renseigné',
-    service:    document.getElementById('service').value || 'Non sélectionné',
-    message:    document.getElementById('message').value,
-    to_email:   'kaouechmohamedhedi29@gmail.com',
-  };
-
-  emailjs.send('service_kaoeuch', 'template_hp2rwt9', templateParams)
-    .then(() => {
-      btn.textContent = 'Envoyer le message';
-      btn.disabled = false;
-      document.getElementById('contact-form').reset();
-      showToast('Message envoyé — nous vous répondrons sous 24h.');
-    })
-    .catch(err => {
-      console.error('EmailJS error:', err);
-      btn.textContent = 'Envoyer le message';
-      btn.disabled = false;
-      showToast('Erreur d\'envoi. Veuillez réessayer ou nous appeler directement.');
-    });
-}
-function showToast(msg) {
-  let t = document.getElementById('toast');
-  if (!t) {
-    t = document.createElement('div');
-    t.id = 'toast'; t.className = 'toast';
-    document.body.appendChild(t);
-  }
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 4000);
-}
-
-// ─── INIT ────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  initMap();
-
-  const contactForm = document.getElementById('contact-form');
-  if (contactForm) contactForm.addEventListener('submit', handleContact);
-});

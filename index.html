@@ -4,649 +4,300 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Atelier Kaouech — Menuiserie Artisanale</title>
-<meta name="description" content="Atelier Kaouech, menuiserie artisanale à Tunis. Cuisines, portes, armoires et mobilier sur mesure depuis 1995.">
+<meta name="description" content="Atelier Kaouech, menuiserie artisanale à Ras Jebel (Bizerte). Cuisines, portes, armoires et mobilier sur mesure depuis 1995. Devis par WhatsApp.">
 
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<!-- Leaflet CSS -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-
-<!-- Site CSS -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3.5 20.5l1.3-4.4A8.8 8.8 0 1 1 8 19.3z"/>
+    <path d="M9 8.2c-1 1-.6 3 1.400 5s4.2 2.800 5.300 1.600l.3-1-2-1-.9.9c-1-.4-2.1-1.5-2.600-2.600l.9-.9-1-2.1z"/>
+  </symbol>
+</svg>
+
 <!-- ═══════ NAV ═══════ -->
-<nav>
-  <a class="nav-logo" href="#">
-    <span class="nav-logo-primary">Atelier Kaouech</span>
-    <span class="nav-logo-sub">Menuiserie Artisanale · Tunis</span>
+<nav id="nav">
+  <a class="logo" href="#top">
+    <span class="logo-name" data-ar="ورشة الكواش">Atelier Kaouech</span>
+    <span class="logo-sub" data-ar="للنجارة الفنية">Menuiserie Artisanale</span>
   </a>
   <ul class="nav-links">
-    <li><a href="#gallery">Réalisations</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#process">Notre Méthode</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#services" data-ar="خدماتنا">Services</a></li>
+    <li><a href="#gallery" data-ar="أعمالنا">Réalisations</a></li>
+    <li><a href="#about" data-ar="من نحن">L'atelier</a></li>
+    <li><a href="#contact" data-ar="اتصل بنا">Contact</a></li>
   </ul>
-  <button class="lang-toggle" onclick="toggleLang()">عربي</button>
+  <button class="lang-toggle" type="button" id="lang-toggle">عربي</button>
 </nav>
 
 
 <!-- ═══════ HERO ═══════ -->
-<section class="hero">
-  <div class="wood-rings">
-    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-    <div class="ring"></div>
-  </div>
-  <div class="hero-3d-scene">
-    <div class="wood-plank"></div>
-  </div>
+<header class="hero" id="top">
+  <div class="hero-photo" role="img" aria-label="Porte d'entrée double en bois massif réalisée par l'atelier"></div>
   <div class="hero-content">
-    <p class="hero-eyebrow">Menuiserie Artisanale · Tunis, Tunisie</p>
-    <h1 class="hero-title">
-      Atelier<br>Kaouech
-      <span class="hero-title-sub">الكواش للنجارة الفنية</span>
-    </h1>
-    <p class="hero-sub" id="hero-sub-text">Savoir-faire transmis, œuvres pour les générations.</p>
-    <a href="#gallery" class="hero-cta" id="hero-cta-text">Découvrir nos réalisations</a>
+    <h1 data-ar="الإتقان<br>في كل تفصيل">Le savoir-faire<br>dans chaque détail</h1>
+    <p data-ar="نجارة فنية وأشغال خشب حسب الطلب منذ 1995.">Menuiserie artisanale et travaux sur mesure depuis 1995.</p>
+    <a class="btn btn-gold wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+       data-msg="Bonjour, je souhaite demander un devis." data-msg-ar="السلام عليكم، أريد طلب عرض سعر.">
+      <svg width="18" height="18"><use href="#i-wa"/></svg>
+      <span data-ar="اطلب عرض سعر">Demander un devis</span>
+    </a>
   </div>
-  <div class="hero-scroll">
-    <div class="scroll-line"></div>
-    <span>SCROLL</span>
+</header>
+
+
+<!-- ═══════ FEATURE CARDS ═══════ -->
+<div class="features">
+  <article class="feature">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36h36v6H6zM10 36v-8h20l8 8M16 28l4-12h6l-2 12"/></svg>
+    <h3 data-ar="نجارة حسب الطلب">Travail sur mesure</h3>
+    <p data-ar="كل قطعة تُصنع حسب مقاساتك وذوقك.">Chaque pièce est conçue selon vos mesures et vos goûts.</p>
+  </article>
+  <article class="feature">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v36M14 24h22v18M14 30h22"/></svg>
+    <h3 data-ar="أثاث تقليدي">Mobilier artisanal</h3>
+    <p data-ar="طاولات ومكاتب ومكتبات تجمع بين الأصالة والمتانة.">Tables, bureaux et bibliothèques, beaux et robustes.</p>
+  </article>
+  <article class="feature">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 7l18 15M10 20v22h28V20M20 42V30h8v12"/></svg>
+    <h3 data-ar="ديكور داخلي">Aménagement intérieur</h3>
+    <p data-ar="أبواب وأسقف وديكور خشبي لمنزلك بالكامل.">Portes, plafonds et habillages bois pour toute la maison.</p>
+  </article>
+  <article class="feature">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l22-22M28 8a9 9 0 1 0 12 12l-6-1-5-5zM40 40L18 18M8 10l4-4 9 9-6 6z"/></svg>
+    <h3 data-ar="دقة وإتقان">Précision &amp; finition</h3>
+    <p data-ar="قياس دقيق وتركيب محترف في الآجال المتفق عليها.">Mesures précises et pose soignée dans les délais convenus.</p>
+  </article>
+</div>
+
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="section" id="services">
+  <h2 class="title" data-ar="خدماتنا">Nos Services</h2>
+  <div class="cards">
+
+    <article class="card">
+      <img src="media/web/kitchen1.jpg" alt="Cuisine sur mesure" loading="lazy">
+      <div class="card-body">
+        <h3 data-ar="مطابخ حسب الطلب">Cuisines sur mesure</h3>
+        <p data-ar="تصميم وصنع مطابخ بكل الأنماط: كلاسيكية وعصرية وريفية.">Conception et fabrication de cuisines : classiques, contemporaines ou rustiques.</p>
+        <a class="btn btn-brown wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+           data-msg="Bonjour, je souhaite un devis pour une cuisine sur mesure." data-msg-ar="السلام عليكم، أريد عرض سعر لمطبخ حسب الطلب." data-ar="اطلب عرض سعر">Demander un devis</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="media/web/door5.jpg" alt="Porte en bois et verre" loading="lazy">
+      <div class="card-body">
+        <h3 data-ar="أبواب ونوافذ">Portes &amp; Fenêtres</h3>
+        <p data-ar="أبواب داخلية وخارجية منقوشة أو بلورية أو ملساء.">Portes intérieures et extérieures, sculptées, vitrées ou planes.</p>
+        <a class="btn btn-brown wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+           data-msg="Bonjour, je souhaite un devis pour des portes ou fenêtres." data-msg-ar="السلام عليكم، أريد عرض سعر لأبواب أو نوافذ." data-ar="اطلب عرض سعر">Demander un devis</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="media/web/wardrobe1.jpg" alt="Armoire avec portes miroir" loading="lazy">
+      <div class="card-body">
+        <h3 data-ar="خزائن وغرف ملابس">Armoires &amp; Dressings</h3>
+        <p data-ar="خزائن مدمجة وغرف ملابس تناسب كل غرفة.">Armoires intégrées et dressings adaptés à chaque chambre.</p>
+        <a class="btn btn-brown wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+           data-msg="Bonjour, je souhaite un devis pour une armoire ou un dressing." data-msg-ar="السلام عليكم، أريد عرض سعر لخزانة أو غرفة ملابس." data-ar="اطلب عرض سعر">Demander un devis</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="top" src="media/web/door8.jpg" alt="Plafond à poutres en bois au-dessus d'une entrée" loading="lazy">
+      <div class="card-body">
+        <h3 data-ar="أسقف خشبية">Plafonds en bois</h3>
+        <p data-ar="تصميم وتركيب أسقف خشبية تقليدية أو عصرية.">Conception et pose de plafonds en bois, traditionnels ou contemporains.</p>
+        <a class="btn btn-brown wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+           data-msg="Bonjour, je souhaite un devis pour un plafond en bois." data-msg-ar="السلام عليكم، أريد عرض سعر لسقف خشبي." data-ar="اطلب عرض سعر">Demander un devis</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="media/web/desk1.jpg" alt="Bureau sculpté en bois" loading="lazy">
+      <div class="card-body">
+        <h3 data-ar="أثاث تقليدي">Mobilier artisanal</h3>
+        <p data-ar="طاولات وكراسي ومكتبات وقطع فريدة.">Tables, chaises, bibliothèques et pièces uniques.</p>
+        <a class="btn btn-brown wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+           data-msg="Bonjour, je souhaite un devis pour un meuble artisanal." data-msg-ar="السلام عليكم، أريد عرض سعر لأثاث تقليدي." data-ar="اطلب عرض سعر">Demander un devis</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="media/web/other2.jpg" alt="Claustra en bois le long d'un escalier" loading="lazy">
+      <div class="card-body">
+        <h3 data-ar="ديكور داخلي">Aménagement intérieur</h3>
+        <p data-ar="تلبيس خشبي وإطارات وفواصل وعناصر معمارية.">Lambris, encadrements, claustras et éléments architecturaux.</p>
+        <a class="btn btn-brown wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener"
+           data-msg="Bonjour, je souhaite un devis pour un aménagement intérieur." data-msg-ar="السلام عليكم، أريد عرض سعر لديكور داخلي." data-ar="اطلب عرض سعر">Demander un devis</a>
+      </div>
+    </article>
+
   </div>
 </section>
 
 
-<!-- ═══════ STATS BAR ═══════ -->
-<div class="stats-bar reveal">
-  <div class="stat">
-    <span class="stat-num">+20</span>
-    <span class="stat-label">Ans d'expérience</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">+500</span>
-    <span class="stat-label">Projets réalisés</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">90%</span>
-    <span class="stat-label">Satisfaction client</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">Bois/MDF</span>
-    <span class="stat-label">Naturel exclusif</span>
-  </div>
-</div>
-
-
-<!-- ═══════ ABOUT ═══════ -->
-<section class="about" id="about">
-  <div class="about-text reveal">
-    <p class="eyebrow">À propos de l'atelier</p>
-    <h2 class="heading">L'art du bois <em>au cœur</em> du métier</h2>
-    <p class="about-body">
-      L'Atelier Kaouech est une menuiserie artisanale tunisienne fondée en 1995 par Med.Ali Kaouech, 
-      un maître menuisier passionné. Notre atelier est un lieu où la tradition rencontre l'innovation,
-      transmettant un savoir-faire de génération en génération. Nous transformons 
-      les plus beaux bois en cuisines, portes, armoires et mobilier qui allient 
-      beauté intemporelle et robustesse. Chaque pièce est une histoire façonnée à la main.
-    </p>
-    <p class="about-body-ar">
-      ورشة الكواش للنجارة الفنية — حرفة توارثناها جيلاً عن جيل. كل قطعة هي حكاية تُصنع بأيدٍ خبيرة وبعين فنية.
-    </p>
-  </div>
-  <div class="about-visual reveal">
-    <div class="about-3d-box">
-      <div class="box-face">
-        <div class="box-monogram">K</div>
-        <div class="gold-border"><image src="media/ali2.png" alt="Gold Border"></div>
-      </div>
-      <div class="about-chip">
-        <span class="chip-num">1995</span>
-        <span class="chip-label">Fondé en</span>
-      </div>
-    </div>
+<!-- ═══════ BANNER ═══════ -->
+<section class="banner">
+  <div class="banner-content">
+    <h2 data-ar="أشغال خشب<br>على قياس حاجتك">Des créations bois<br>pensées pour vous</h2>
+    <p data-ar="من الاستشارة إلى التركيب، نرافقك في كل مرحلة من مشروعك.">De la première mesure à la pose finale, nous vous accompagnons à chaque étape de votre projet.</p>
+    <a class="btn btn-gold" href="#gallery" data-ar="شاهد أعمالنا">Voir nos réalisations</a>
   </div>
 </section>
 
 
 <!-- ═══════ GALLERY ═══════ -->
-<section class="gallery-section" id="gallery">
-  <div class="gallery-header reveal">
-    <p class="eyebrow" style="text-align:center">Portfolio · معرض الأعمال</p>
-    <h2 class="heading" style="text-align:center">Nos réalisations <em>parlent</em> d'elles-mêmes</h2>
-    <div class="filter-tabs">
-      <button class="tab-btn active" onclick="filterGallery('all', this)">Tout</button>
-      <button class="tab-btn" onclick="filterGallery('kitchen', this)">Cuisines</button>
-      <button class="tab-btn" onclick="filterGallery('door', this)">Portes</button>
-      <button class="tab-btn" onclick="filterGallery('wardrobe', this)">Armoires</button>
-      <button class="tab-btn" onclick="filterGallery('furniture', this)">Mobilier</button>
-      <button class="tab-btn" onclick="filterGallery('ceiling', this)">Plafonds</button>
-    </div>
+<section class="section" id="gallery">
+  <h2 class="title" data-ar="معرض الأعمال">Nos Réalisations</h2>
+  <div class="filters">
+    <button type="button" class="filter active" data-filter="all" data-ar="الكل">Tout</button>
+    <button type="button" class="filter" data-filter="kitchen" data-ar="مطابخ">Cuisines</button>
+    <button type="button" class="filter" data-filter="door" data-ar="أبواب">Portes</button>
+    <button type="button" class="filter" data-filter="wardrobe" data-ar="خزائن">Armoires</button>
+    <button type="button" class="filter" data-filter="furniture" data-ar="أثاث">Mobilier</button>
+    <button type="button" class="filter" data-filter="interior" data-ar="ديكور">Décoration</button>
   </div>
 
-  <div class="gallery-grid" id="gallery-grid">
-
-    <!-- Featured kitchen -->
-    <div class="gallery-item" data-cat="kitchen" data-img="media/kitchen1.jpg"
-     onclick="openLightbox('Cuisine en noyer', 'Bois massif', this.dataset.img)">
-      <img class="gallery-img" src="media/kitchen1.jpg" alt="Cuisine en MDF">
-      <span class="gallery-tag">À la une</span>
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Cuisine en MDF</p>
-        <p class="gallery-item-sub">Bois naturel · 2024</p>
-      </div>
-    </div>
-
-    <!-- Door 1 -->
-    <div class="gallery-item" data-cat="door" data-img="media/door1.jpg"
-    onclick="openLightbox('Porte sculptée sur mesure', 'Bois massif · Motifs arabesques', this.dataset.img)">
-      <img class="gallery-img" src="media/door1.jpg" alt="Porte sculptée sur mesure">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte sculptée sur mesure</p>
-        <p class="gallery-item-sub">Bois massif · Arabesques</p>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="door" data-img="media/door2.jpg"
-    onclick="openLightbox('Porte sculptée sur mesure', 'Bois massif · Motifs arabesques', this.dataset.img)">
-      <img class="gallery-img" src="media/door2.jpg" alt="Porte sculptée sur mesure">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte sculptée sur mesure</p>
-        <p class="gallery-item-sub">Bois massif · Arabesques</p>
-      </div>
-    </div>
-        <div class="gallery-item" data-cat="door" data-img="media/door5.jpg"
-    onclick="openLightbox('Porte sculptée sur mesure', 'Bois massif · Motifs arabesques', this.dataset.img)">
-      <img class="gallery-img" src="media/door5.jpg" alt="Porte sculptée sur mesure">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte sculptée sur mesure</p>
-        <p class="gallery-item-sub">Bois massif · Arabesques</p>
-      </div>
-    </div>
-        <div class="gallery-item" data-cat="door" data-img="media/door4.jpg"
-    onclick="openLightbox('Porte sculptée sur mesure', 'Bois massif · Motifs arabesques', this.dataset.img)">
-      <img class="gallery-img" src="media/door4.jpg" alt="Porte sculptée sur mesure">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte sculptée sur mesure</p>
-        <p class="gallery-item-sub">Bois massif · Arabesques</p>
-      </div>
-    </div>
-
-    <!-- Wardrobe -->
-    <div class="gallery-item" data-cat="wardrobe" data-img="media/wardrobe2.jpg"
-    onclick="openLightbox('Armoire classique sur mesure', 'Bois naturel · Finition laquée', this.dataset.img)">
-      <img class="gallery-img" src="media/wardrobe2.jpg" alt="Armoire classique sur mesure">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Armoire classique sur mesure</p>
-        <p class="gallery-item-sub">Bois naturel · Finition laquée</p>
-      </div>
-    </div>
-
-
-    <div class="gallery-item" data-cat="wardrobe" data-img="media/wardrobe1.jpg"
-    onclick="openLightbox('Armoire classique sur mesure', 'Bois naturel · Finition laquée', this.dataset.img)">
-      <img class="gallery-img" src="media/wardrobe1.jpg" alt="Armoire classique sur mesure">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Armoire classique sur mesure</p>
-        <p class="gallery-item-sub">Bois naturel · Finition laquée</p>
-      </div>
-    </div>
-
-    <!-- Kitchen 2 -->
-    <div class="gallery-item" data-cat="kitchen" data-img="media/kitchen7.jpg"
-     onclick="openLightbox('Cuisine en noyer', 'Bois massif', this.dataset.img)">
-      <img class="gallery-img" src="media/kitchen7.jpg" alt="Cuisine en MDF">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Cuisine moderne en mélaminé</p>
-        <p class="gallery-item-sub">Design contemporain</p>
-      </div>
-    </div>
-
-    <!-- Ceiling -->
-    <div class="gallery-item" data-cat="ceiling" data-img="media/other4.jpg"
-    onclick="openLightbox('Plafond en bois sculpté', 'Motifs géométriques · Bois de pin', this.dataset.img)">
-      <img class="gallery-img" src="media/other4.jpg" alt="Plafond en bois sculpté">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Plafond en bois sculpté</p>
-        <p class="gallery-item-sub">Motifs géométriques</p>
-      </div>
-    </div>
-
-        <div class="gallery-item" data-cat="ceiling" data-img="media/other2.jpg"
-    onclick="openLightbox('Plafond en bois sculpté', 'Motifs géométriques · Bois de pin', this.dataset.img)">
-      <img class="gallery-img" src="media/other2.jpg" alt="Plafond en bois sculpté">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Plafond en bois sculpté</p>
-        <p class="gallery-item-sub">Motifs géométriques</p>
-      </div>
-    </div>
-
-            <div class="gallery-item" data-cat="ceiling" data-img="media/other1.jpg"
-    onclick="openLightbox('Plafond en bois sculpté', 'Motifs géométriques · Bois de pin', this.dataset.img)">
-      <img class="gallery-img" src="media/other1.jpg" alt="Plafond en bois sculpté">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Plafond en bois sculpté</p>
-        <p class="gallery-item-sub">Motifs géométriques</p>
-      </div>
-    </div>
-    <!-- Furniture -->
-    <div class="gallery-item" data-cat="furniture" data-img="media/desk1.jpg"
-    onclick="openLightbox('Table à manger classique', 'Chêne massif · 8 couverts', this.dataset.img)">
-      <img class="gallery-img" src="media/desk1.jpg" alt="Table à manger classique">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Table à manger classique</p>
-        <p class="gallery-item-sub">Chêne massif</p>
-      </div>
-    </div>
-
-    <!-- Door 2 -->
-    <div class="gallery-item" data-cat="door" data-img="media/door8.jpg"
-    onclick="openLightbox('Porte d\'entrée vitrée double', 'Bois massif · Double vitrage', this.dataset.img)">
-      <img class="gallery-img" src="media/door8.jpg" alt="Porte d'entrée vitrée double">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte d'entrée vitrée double</p>
-        <p class="gallery-item-sub">Bois massif · Double vitrage</p>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="door" data-img="media/door7.jpg"
-    onclick="openLightbox('Porte d\'entrée vitrée double', 'Bois massif · Double vitrage', this.dataset.img)">
-      <img class="gallery-img" src="media/door7.jpg" alt="Porte d'entrée vitrée double">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte d'entrée vitrée double</p>
-        <p class="gallery-item-sub">Bois massif · Double vitrage</p>
-      </div>
-    </div>
-    <div class="gallery-item" data-cat="door" data-img="media/door6.jpg"
-    onclick="openLightbox('Porte d\'entrée vitrée double', 'Bois massif · Double vitrage', this.dataset.img)">
-      <img class="gallery-img" src="media/door6.jpg" alt="Porte d'entrée vitrée double">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Porte d'entrée vitrée double</p>
-        <p class="gallery-item-sub">Bois massif · Double vitrage</p>
-      </div>
-    </div>
-
-    <!-- Library -->
-    <div class="gallery-item" data-cat="furniture" data-img="media/librery1.jpg"
-    onclick="openLightbox('Porte d\'entrée vitrée double', 'Bois massif · Double vitrage', this.dataset.img)">
-      <img class="gallery-img" src="media/librery1.jpg" alt="Porte d'entrée vitrée double">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Bibliothèque murale sur mesure</p>
-        <p class="gallery-item-sub">Bois naturel · Toute hauteur</p>
-      </div>
-    </div>
-
-    <!-- Kitchen 3 -->
-    <div class="gallery-item" data-cat="kitchen" data-img="media/kitchen5.jpg"
-     onclick="openLightbox('Cuisine en noyer', 'Bois massif', this.dataset.img)">
-      <img class="gallery-img" src="media/kitchen5.jpg" alt="Cuisine en noyer">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Cuisine rustique en pin</p>
-        <p class="gallery-item-sub">Étagères ouvertes · Campagne</p>
-      </div>
-    </div>
-        <div class="gallery-item" data-cat="kitchen" data-img="media/kitchen6.jpg"
-     onclick="openLightbox('Cuisine en noyer', 'Bois massif', this.dataset.img)">
-      <img class="gallery-img" src="media/kitchen6.jpg" alt="Cuisine en noyer">
-      <div class="gallery-overlay">
-        <p class="gallery-item-title">Cuisine rustique en pin</p>
-        <p class="gallery-item-sub">Étagères ouvertes · Campagne</p>
-      </div>
-    </div>
-
+  <div class="gallery">
+    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen1.jpg" alt="Cuisine en L" loading="lazy"><figcaption><strong data-ar="مطبخ عصري">Cuisine moderne</strong><span data-ar="على شكل L">Plan en L</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door1.jpg" alt="Porte avec bande vitrée" loading="lazy"><figcaption><strong data-ar="باب ببلور">Porte avec bande vitrée</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door7.jpg" alt="Porte d'entrée double" loading="lazy"><figcaption><strong data-ar="باب مدخل مزدوج">Porte d'entrée double</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="wardrobe" tabindex="0"><img src="media/web/wardrobe2.jpg" alt="Dressing d'angle" loading="lazy"><figcaption><strong data-ar="غرفة ملابس ركنية">Dressing d'angle</strong><span data-ar="أدراج ورفوف">Étagères et tiroirs</span></figcaption></figure>
+    <figure data-cat="furniture" tabindex="0"><img src="media/web/librery1.jpg" alt="Bibliothèque murale" loading="lazy"><figcaption><strong data-ar="مكتبة حائطية">Bibliothèque murale</strong><span data-ar="على كامل الارتفاع">Toute hauteur</span></figcaption></figure>
+    <figure data-cat="interior" tabindex="0"><img src="media/web/other1.jpg" alt="Claustra d'escalier" loading="lazy"><figcaption><strong data-ar="فاصل خشبي للدرج">Claustra d'escalier</strong><span data-ar="ألواح عمودية">Lames verticales</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door2.jpg" alt="Porte intérieure" loading="lazy"><figcaption><strong data-ar="باب داخلي">Porte intérieure</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen7.jpg" alt="Cuisine avec table" loading="lazy"><figcaption><strong data-ar="مطبخ بلون الخشب">Cuisine finition bois</strong><span data-ar="تصميم عصري">Design contemporain</span></figcaption></figure>
+    <figure data-cat="wardrobe" tabindex="0"><img src="media/web/wardrobe1.jpg" alt="Armoire à portes miroir" loading="lazy"><figcaption><strong data-ar="خزانة بمرايا">Armoire à miroirs</strong><span data-ar="أبواب منزلقة">Portes coulissantes</span></figcaption></figure>
+    <figure data-cat="furniture" tabindex="0"><img src="media/web/desk1.jpg" alt="Bureau sculpté" loading="lazy"><figcaption><strong data-ar="مكتب منقوش">Bureau sculpté</strong><span data-ar="طراز كلاسيكي">Style classique</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door5.jpg" alt="Porte vitrée à motifs" loading="lazy"><figcaption><strong data-ar="باب ببلور مزخرف">Porte vitrée à motifs</strong><span data-ar="خشب وبلور">Bois et verre</span></figcaption></figure>
+    <figure data-cat="interior" tabindex="0"><img src="media/web/other4.jpg" alt="Encadrement en bois d'un salon" loading="lazy"><figcaption><strong data-ar="إطار خشبي للصالون">Encadrement de salon</strong><span data-ar="ديكور داخلي">Habillage bois</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door6.jpg" alt="Deux portes de hall" loading="lazy"><figcaption><strong data-ar="أبواب المدخل">Portes de hall</strong><span data-ar="خشب وبلور">Bois et verre</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen6.jpg" alt="Cuisine blanche et brune" loading="lazy"><figcaption><strong data-ar="مطبخ لامع">Cuisine brillante</strong><span data-ar="أبيض وبني">Blanc et brun</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door8.jpg" alt="Entrée avec porte double et poutres" loading="lazy"><figcaption><strong data-ar="مدخل بعوارض خشبية">Entrée à poutres</strong><span data-ar="باب وسقف خشبي">Porte et pergola</span></figcaption></figure>
+    <figure data-cat="furniture" tabindex="0"><img src="media/web/mdf1.jpg" alt="Meuble de salle de bain" loading="lazy"><figcaption><strong data-ar="أثاث حمّام">Meuble de salle de bain</strong><span data-ar="MDF">MDF</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door3.jpg" alt="Porte à panneaux horizontaux" loading="lazy"><figcaption><strong data-ar="باب بألواح أفقية">Porte à panneaux</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="interior" tabindex="0"><img src="media/web/other3.jpg" alt="Hall avec claustra et banc" loading="lazy"><figcaption><strong data-ar="تهيئة المدخل">Aménagement d'entrée</strong><span data-ar="فاصل ومقعد">Claustra et banc</span></figcaption></figure>
+    <figure data-cat="door" tabindex="0"><img src="media/web/door4.jpg" alt="Porte en bois à lames" loading="lazy"><figcaption><strong data-ar="باب خارجي">Porte à lames</strong><span data-ar="خشب طبيعي">Bois massif</span></figcaption></figure>
+    <figure data-cat="kitchen" tabindex="0"><img src="media/web/kitchen5.jpg" alt="Cuisine en cours de pose" loading="lazy"><figcaption><strong data-ar="تركيب مطبخ">Cuisine en cours de pose</strong><span data-ar="في الورشة">Chantier</span></figcaption></figure>
   </div>
 </section>
 
 
-<!-- ═══════ SERVICES ═══════ -->
-<section class="services" id="services">
-  <div style="text-align:center" class="reveal">
-    <p class="eyebrow">Nos Services · خدماتنا</p>
-    <h2 class="heading">Tout ce que le bois <em>peut offrir</em></h2>
-  </div>
-  <div class="services-grid reveal">
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="14" width="40" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/>
-        <line x1="8" y1="26" x2="48" y2="26" stroke="currentColor" stroke-width="1.5"/>
-        <line x1="28" y1="26" x2="28" y2="46" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="22" y="36" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="25" cy="41" r="1.5" fill="currentColor"/>
-      </svg>
-      <p class="service-name">Cuisines sur mesure</p>
-      <p class="service-name-ar">مطابخ حسب الطلب</p>
-      <p class="service-desc">Conception et fabrication de cuisines dans tous les styles — classique, contemporain, rustique — en bois naturel de première qualité.</p>
+<!-- ═══════ ABOUT ═══════ -->
+<section class="section section-alt" id="about">
+  <div class="about">
+    <div class="about-photo">
+      <img src="media/web/ali2.jpg" alt="Med. Ali Kaouech, maître menuisier" loading="lazy">
+      <div class="about-chip"><strong>1995</strong><span data-ar="سنة التأسيس">Fondé en</span></div>
     </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="16" y="6" width="24" height="44" rx="2" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M16 20 Q28 12 40 20" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        <rect x="21" y="25" width="6" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <rect x="29" y="25" width="6" height="10" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <circle cx="33" cy="34" r="1.5" fill="currentColor"/>
-      </svg>
-      <p class="service-name">Portes & Fenêtres</p>
-      <p class="service-name-ar">أبواب ونوافذ</p>
-      <p class="service-desc">Portes intérieures et extérieures sous toutes les formes — sculptées, vitrées, planes — fabriquées avec précision et durabilité.</p>
+    <div>
+      <h2 data-ar="فن الخشب في قلب المهنة">L'art du bois au cœur du métier</h2>
+      <p data-ar="ورشة الكواش للنجارة الفنية أسسها المعلّم محمد علي الكواش سنة 1995. حرفة توارثناها جيلاً عن جيل، تلتقي فيها الأصالة بالتجديد. كل قطعة هي حكاية تُصنع بأيدٍ خبيرة وبعين فنية.">L'Atelier Kaouech est une menuiserie artisanale tunisienne fondée en 1995 par Med. Ali Kaouech, maître menuisier passionné. La tradition y rencontre l'innovation : nous transformons les plus beaux bois en cuisines, portes, armoires et mobilier alliant beauté intemporelle et robustesse.</p>
+      <dl class="stats">
+        <div><dt>+20</dt><dd data-ar="سنة خبرة">Ans d'expérience</dd></div>
+        <div><dt>+500</dt><dd data-ar="مشروع منجز">Projets réalisés</dd></div>
+        <div><dt>90%</dt><dd data-ar="رضا الحرفاء">Satisfaction client</dd></div>
+      </dl>
     </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="10" width="40" height="36" rx="2" stroke="currentColor" stroke-width="1.5"/>
-        <line x1="28" y1="10" x2="28" y2="46" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="12" y="16" width="12" height="14" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <rect x="32" y="16" width="12" height="14" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <rect x="14" y="34" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <rect x="32" y="34" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.2"/>
-        <line x1="23" y1="38" x2="26" y2="38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="30" y1="38" x2="33" y2="38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
-      <p class="service-name">Armoires & Dressings</p>
-      <p class="service-name-ar">خزائن وغرف ملابس</p>
-      <p class="service-desc">Armoires intégrées et dressings sur mesure adaptés à chaque chambre, optimisant rangement et esthétique.</p>
-    </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="8" width="44" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="6" y="40" width="44" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/>
-        <path d="M14 16 L12 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M42 16 L44 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <line x1="6" y1="28" x2="50" y2="28" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
-      </svg>
-      <p class="service-name">Plafonds en bois</p>
-      <p class="service-name-ar">أسقف خشبية مزخرفة</p>
-      <p class="service-desc">Conception et pose de plafonds en bois ornementaux — du style classique traditionnel aux décors contemporains épurés.</p>
-    </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="28" cy="22" rx="18" ry="8" stroke="currentColor" stroke-width="1.5"/>
-        <line x1="14" y1="26" x2="11" y2="46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="42" y1="26" x2="45" y2="46" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="11" y1="38" x2="45" y2="38" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <ellipse cx="28" cy="22" rx="11" ry="4" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-      </svg>
-      <p class="service-name">Mobilier artisanal</p>
-      <p class="service-name-ar">أثاث تقليدي</p>
-      <p class="service-desc">Tables, chaises, bibliothèques et pièces uniques alliant esthétique traditionnelle et exigences contemporaines.</p>
-    </div>
-
-    <div class="service-card">
-      <svg class="service-icon" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M28 8 L48 20 L48 36 L28 48 L8 36 L8 20 Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
-        <path d="M28 8 L28 48" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-        <path d="M8 20 L48 20" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-        <path d="M8 36 L48 36" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-        <circle cx="28" cy="28" r="6" stroke="currentColor" stroke-width="1.2"/>
-      </svg>
-      <p class="service-name">Aménagement intérieur</p>
-      <p class="service-name-ar">ديكور داخلي</p>
-      <p class="service-desc">Conseil et réalisation complète de décorations intérieures en bois — lambris, seuils, encadrements et éléments architecturaux.</p>
-    </div>
-
   </div>
 </section>
 
 
 <!-- ═══════ PROCESS ═══════ -->
-<section class="process" id="process">
-  <div class="reveal" style="text-align:center">
-    <p class="eyebrow">Notre méthode · طريقة العمل</p>
-    <h2 class="heading">De <em>l'idée</em> à la livraison</h2>
-  </div>
-  <div class="process-steps reveal">
-
-    <div class="process-step">
-      <div class="step-dot"></div>
-      <p class="step-num">01</p>
-      <p class="step-title">Consultation</p>
-      <p class="step-desc">Nous vous rencontrons, écoutons vos besoins et prenons les mesures avec précision.<em>الاستشارة والقياس</em></p>
-    </div>
-
-    <div class="process-step">
-      <div class="step-dot"></div>
-      <p class="step-num">02</p>
-      <p class="step-title">Design</p>
-      <p class="step-desc">Nous proposons des plans 2D/3D avec choix des matériaux et couleurs pour validation.<em>التصميم والتصور</em></p>
-    </div>
-
-    <div class="process-step">
-      <div class="step-dot"></div>
-      <p class="step-num">03</p>
-      <p class="step-title">Fabrication</p>
-      <p class="step-desc">Chaque pièce est fabriquée dans notre atelier avec les plus hauts standards de qualité.<em>التصنيع الحرفي</em></p>
-    </div>
-
-    <div class="process-step">
-      <div class="step-dot"></div>
-      <p class="step-num">04</p>
-      <p class="step-title">Pose & finitions</p>
-      <p class="step-desc">Notre équipe assure une installation professionnelle et précise dans les délais convenus.<em>التركيب والتشطيب</em></p>
-    </div>
-
-  </div>
+<section class="section">
+  <h2 class="title" data-ar="من الفكرة إلى التسليم">De l'idée à la livraison</h2>
+  <ol class="steps">
+    <li><b>01</b><h3 data-ar="الاستشارة والقياس">Consultation</h3><p data-ar="نلتقي بك ونستمع لحاجتك ونأخذ القياسات بدقة.">Nous écoutons vos besoins et prenons les mesures avec précision.</p></li>
+    <li><b>02</b><h3 data-ar="التصميم والتصور">Design</h3><p data-ar="نقترح تصاميم مع اختيار المواد والألوان.">Plans 2D/3D avec choix des matériaux et couleurs pour validation.</p></li>
+    <li><b>03</b><h3 data-ar="التصنيع الحرفي">Fabrication</h3><p data-ar="تُصنع كل قطعة في ورشتنا بأعلى معايير الجودة.">Chaque pièce est fabriquée dans notre atelier avec soin.</p></li>
+    <li><b>04</b><h3 data-ar="التركيب والتشطيب">Pose &amp; finitions</h3><p data-ar="تركيب محترف ودقيق في الآجال المتفق عليها.">Installation professionnelle dans les délais convenus.</p></li>
+  </ol>
 </section>
 
 
 <!-- ═══════ TESTIMONIALS ═══════ -->
-<section class="testimonials">
-  <div class="reveal" style="text-align:center">
-    <p class="eyebrow">Témoignages · آراء عملائنا</p>
-    <h2 class="heading" style="text-align:center">Ce que nos clients <em>disent</em></h2>
-  </div>
-  <div class="testimonial-grid reveal">
-
-    <div class="testimonial-card">
-      <p class="testimonial-quote">Kaouech a réalisé nos portes et armoires avec un soin exceptionnel. Les délais ont été parfaitement respectés et la qualité est absolument irréprochable. Un vrai artisan de talent.</p>
-      <p class="testimonial-author">— Fatma Mejri · Sousse</p>
-    </div>
-
-    <div class="testimonial-card">
-      <p class="testimonial-quote">J'ai commandé une cuisine complète en noyer massif. Le résultat a dépassé toutes mes attentes — une précision dans les détails et un savoir-faire rare. Je recommande vivement.</p>
-      <p class="testimonial-author">— Karim Belhaj · La Marsa</p>
-    </div>
-
-    <div class="testimonial-card">
-      <p class="testimonial-quote ar">خزائن الغرف والمطبخ عمل رائع ومتقن. يتعامل المعلم الكواش بصدق واحترافية عالية، وسعره مناسب جداً لهذا المستوى من الجودة.</p>
-      <p class="testimonial-author">— نجوى الطرابلسي · صفاقس</p>
-    </div>
-
+<section class="section section-alt">
+  <h2 class="title" data-ar="آراء حرفائنا">Ce que nos clients disent</h2>
+  <div class="quotes">
+    <blockquote dir="ltr" lang="fr"><p>Kaouech a réalisé nos portes et armoires avec un soin exceptionnel. Les délais ont été parfaitement respectés et la qualité est irréprochable.</p><cite>Fatma Mejri · Sousse</cite></blockquote>
+    <blockquote dir="ltr" lang="fr"><p>J'ai commandé une cuisine complète en noyer massif. Le résultat a dépassé toutes mes attentes. Je recommande vivement.</p><cite>Karim Belhaj · La Marsa</cite></blockquote>
+    <blockquote dir="rtl" lang="ar"><p>خزائن الغرف والمطبخ عمل رائع ومتقن. يتعامل المعلم الكواش بصدق واحترافية عالية، وسعره مناسب جداً لهذا المستوى من الجودة.</p><cite>نجوى الطرابلسي · صفاقس</cite></blockquote>
   </div>
 </section>
 
 
-<!-- ═══════ CONTACT FORM ═══════ -->
-<section class="contact-section" id="contact">
-  <div class="reveal" style="text-align:center">
-    <p class="eyebrow">Nous contacter · تواصل معنا</p>
-    <h2 class="heading" style="text-align:center">Parlons de votre <em>projet</em></h2>
-    <p style="color:var(--text-muted);font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:300;margin-top:0.3rem;margin-bottom:0">Réponse sous 24h · نرد خلال 24 ساعة</p>
-  </div>
-
-  <div class="contact-grid reveal">
-
-    <!-- Info block -->
-    <div class="contact-info-block">
-
-      <div class="contact-info-item">
-        <div class="contact-info-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-          </svg>
-        </div>
-        <div>
-          <p class="contact-info-label">Atelier</p>
-          <p class="contact-info-value">Ras jebel, Bizerte, Tunisie</p>
-        </div>
-      </div>
-
-      <div class="contact-info-item">
-        <div class="contact-info-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6z"/>
-          </svg>
-        </div>
-        <div>
-          <p class="contact-info-label">Téléphone</p>
-          <p class="contact-info-value" dir="ltr">+216 97 419 515</p>
-        </div>
-      </div>
-
-      <div class="contact-info-item">
-        <div class="contact-info-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
-          </svg>
-        </div>
-        <div>
-          <p class="contact-info-label">E-mail</p>
-          <p class="contact-info-value">kaouechmohamedhedi29@gmail.com</p>
-        </div>
-      </div>
-
-      <div class="contact-info-item">
-        <div class="contact-info-icon">
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </div>
-        <div>
-          <p class="contact-info-label">Horaires</p>
-          <p class="contact-info-value">Lun – Sam : 8h00 – 18h00</p>
-        </div>
-      </div>
-
-    </div><!-- /contact-info-block -->
-
-    <!-- Contact form -->
-    <form class="contact-form" id="contact-form">
-
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label" for="fname">Prénom</label>
-          <input class="form-input" type="text" id="fname" name="fname" placeholder="Mohammed" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="lname">Nom</label>
-          <input class="form-input" type="text" id="lname" name="lname" placeholder="Ben Ahmed" required>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="email">Adresse e-mail</label>
-        <input class="form-input" type="email" id="email" name="email" placeholder="vous@exemple.tn" required>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="phone">Téléphone (optionnel)</label>
-        <input class="form-input" type="tel" id="phone" name="phone" placeholder="+216 XX XXX XXX">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="service">Type de projet</label>
-        <select class="form-select form-input" id="service" name="service">
-          <option value="">— Sélectionnez un service —</option>
-          <option value="cuisine">Cuisine sur mesure</option>
-          <option value="porte">Portes & Fenêtres</option>
-          <option value="armoire">Armoire & Dressing</option>
-          <option value="plafond">Plafond en bois</option>
-          <option value="mobilier">Mobilier artisanal</option>
-          <option value="deco">Aménagement intérieur</option>
-          <option value="autre">Autre</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="message">Votre message</label>
-        <textarea class="form-textarea" id="message" name="message" placeholder="Décrivez votre projet, vos dimensions, votre budget estimatif…" required></textarea>
-      </div>
-
-      <button class="form-submit" type="submit" id="submit-btn">Envoyer le message</button>
-      <p class="form-note">Nous vous répondrons dans les 24 heures ouvrées.</p>
-
-    </form>
-
-  </div>
-</section>
-
-
-<!-- ═══════ MAP ═══════ -->
-<section class="map-section">
-  <div class="map-header reveal">
+<!-- ═══════ CONTACT (WhatsApp) ═══════ -->
+<section class="section" id="contact">
+  <div class="contact">
     <div>
-      <p class="eyebrow">Nous trouver</p>
-      <h2 class="heading">Notre atelier <em>vous attend</em></h2>
+      <h2 data-ar="لنتحدث عن مشروعك">Parlons de votre projet</h2>
+      <p class="lead" data-ar="راسلنا على واتساب، ونرد خلال 24 ساعة.">Écrivez-nous sur WhatsApp, nous répondons sous 24h.</p>
+      <ul class="info">
+        <li><span data-ar="واتساب">WhatsApp</span><a class="wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener" dir="ltr">+216 20 516 736</a></li>
+        <li><span data-ar="الهاتف">Téléphone</span><a href="tel:+21697419515" dir="ltr">+216 97 419 515</a></li>
+        <li><span data-ar="البريد الإلكتروني">E-mail</span><a href="mailto:kaouechmohamedhedi29@gmail.com">kaouechmohamedhedi29@gmail.com</a></li>
+        <li><span data-ar="الورشة">Atelier</span><p data-ar="رأس الجبل، بنزرت، تونس">Ras Jebel, Bizerte, Tunisie</p></li>
+        <li><span data-ar="أوقات العمل">Horaires</span><p data-ar="الإثنين – السبت: 8:00 – 18:00">Lun – Sam : 8h00 – 18h00</p></li>
+      </ul>
     </div>
-    <div class="map-contact-info">
-      <div class="map-contact-line">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
-        </svg>
-        <span>Ras jebel, Bizerte, Tunisie — على الخريطة</span>
-      </div>
-      <div class="map-contact-line">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6z"/>
-        </svg>
-        <span dir="ltr">+216 97 419 515</span>
-      </div>
-      <div class="map-contact-line">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
-        </svg>
-        <span>kaouechmohamedhedi29@gmail.com</span>
-      </div>
-      <div class="map-contact-line">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-        <span>Lun – Sam : 8h00 – 18h00</span>
-      </div>
-    </div>
+
+    <form id="contact-form">
+      <h3 data-ar="طلب عرض سعر">Demande de devis</h3>
+      <label><span data-ar="الاسم">Nom</span>
+        <input type="text" name="name" autocomplete="name" required></label>
+      <label><span data-ar="نوع المشروع">Type de projet</span>
+        <select name="service">
+          <option value="" data-ar="— اختر خدمة —">— Sélectionnez un service —</option>
+          <option data-ar="مطبخ">Cuisine sur mesure</option>
+          <option data-ar="أبواب ونوافذ">Portes &amp; Fenêtres</option>
+          <option data-ar="خزانة">Armoire &amp; Dressing</option>
+          <option data-ar="سقف خشبي">Plafond en bois</option>
+          <option data-ar="أثاث">Mobilier artisanal</option>
+          <option data-ar="ديكور داخلي">Aménagement intérieur</option>
+          <option data-ar="آخر">Autre</option>
+        </select></label>
+      <label><span data-ar="رسالتك (المقاسات، الميزانية…)">Votre message (dimensions, budget…)</span>
+        <textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-gold" type="submit">
+        <svg width="20" height="20"><use href="#i-wa"/></svg>
+        <span data-ar="أرسل عبر واتساب">Envoyer par WhatsApp</span>
+      </button>
+      <small data-ar="سيُفتح واتساب ورسالتك جاهزة، اضغط على إرسال.">WhatsApp s'ouvre avec votre message déjà rédigé : il suffit d'appuyer sur « Envoyer ».</small>
+    </form>
   </div>
-  <div id="map"></div>
+  <div class="map-frame"><div id="map" dir="ltr"></div></div>
 </section>
 
-
-<!-- ═══════ FOOTER ═══════ -->
 <footer>
-  <div class="footer-brand">
-    <span class="footer-brand-name">Atelier Kaouech</span>
-    <span class="footer-brand-sub">Menuiserie Artisanale · Depuis 1995 · الكواش</span>
+  <div class="logo">
+    <span class="logo-name" data-ar="ورشة الكواش">Atelier Kaouech</span>
+    <span class="logo-sub" data-ar="منذ 1995">Depuis 1995</span>
   </div>
-  <ul class="footer-links">
-    <li><a href="#gallery">Réalisations</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <p class="footer-copy">© 2025 Atelier Kaouech — Tous droits réservés</p>
+  <p data-ar="© 2026 ورشة الكواش — جميع الحقوق محفوظة">© 2026 Atelier Kaouech — Tous droits réservés</p>
 </footer>
 
+<a class="wa-float wa-link" href="https://wa.me/21620516736" target="_blank" rel="noopener" aria-label="WhatsApp"
+   data-msg="Bonjour, je souhaite demander un devis." data-msg-ar="السلام عليكم، أريد طلب عرض سعر.">
+  <svg width="30" height="30"><use href="#i-wa"/></svg>
+</a>
 
-<!-- ═══════ LIGHTBOX ═══════ -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''">✕</button>
-  <div class="lightbox-content">
-    <div class="lightbox-img-wrap" id="lightbox-img"></div>
-    <p class="lightbox-title" id="lightbox-title"></p>
-    <p class="lightbox-sub" id="lightbox-sub"></p>
-  </div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lightbox-close" aria-label="Fermer">✕</button>
+  <img id="lightbox-img" src="data:," alt="">
+  <p id="lightbox-title"></p>
 </div>
 
-
-<!-- ═══════ SCRIPTS ═══════ -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('K2wvJ97U3mOwHFjnW');</script>
 <script src="js/main.js"></script>
-
 </body>
 </html>
